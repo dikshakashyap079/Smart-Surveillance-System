@@ -1,0 +1,152 @@
+2025-10-06 13:24:40,412 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 13:24:40,431 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 13:24:40,875 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 442.64721870422363}
+2025-10-06 13:24:40,876 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.44s
+2025-10-06 13:24:40,877 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 13:26:28,806 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 13:26:28,812 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 13:26:29,120 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 305.4959774017334}
+2025-10-06 13:26:29,120 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.31s
+2025-10-06 13:26:29,121 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 13:33:14,473 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 13:33:14,479 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 13:33:14,734 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 254.58598136901855}
+2025-10-06 13:33:14,734 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.25s
+2025-10-06 13:33:14,735 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 14:52:11,369 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 14:52:11,376 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 14:52:11,697 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 321.66099548339844}
+2025-10-06 14:52:11,698 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.32s
+2025-10-06 14:52:11,699 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 15:14:30,121 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 15:14:30,128 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 15:14:30,386 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 258.19993019104004}
+2025-10-06 15:14:30,386 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.26s
+2025-10-06 15:14:30,388 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 15:14:53,324 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 538.4016036987305, "detections": []}
+2025-10-06 15:14:53,324 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 538.4016036987305, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:14:53,806 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 159.47914123535156, "detections": []}
+2025-10-06 15:14:53,806 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 159.47914123535156, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:14:54,272 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 138.95225524902344, "detections": []}
+2025-10-06 15:14:54,272 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 138.95225524902344, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:14:54,825 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 216.71652793884277, "detections": []}
+2025-10-06 15:14:54,826 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 216.71652793884277, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:14:55,325 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 172.76668548583984, "detections": []}
+2025-10-06 15:14:55,326 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 172.76668548583984, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:14:55,745 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 104.74395751953125, "detections": []}
+2025-10-06 15:14:55,745 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 104.74395751953125, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:14:56,211 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 139.418363571167, "detections": []}
+2025-10-06 15:34:22,157 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 139.418363571167, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:34:22,391 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 226.68051719665527, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.8940839171409607, "bbox": [1.37652587890625, 70.11456298828125, 332.9012451171875, 479.3533935546875]}]}
+2025-10-06 15:34:22,392 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 226.68051719665527, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:34:22,521 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 126.24931335449219, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.9242830276489258, "bbox": [18.516357421875, 0.0, 637.8582763671875, 478.95037841796875]}]}
+2025-10-06 15:34:22,521 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 126.24931335449219, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:34:22,684 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 2, "processing_time_ms": 160.22205352783203, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.958997905254364, "bbox": [0.0, 8.50653076171875, 306.886474609375, 480.0]}, {"class_id": 39, "class_name": "bottle", "confidence": 0.33446505665779114, "bbox": [373.4649658203125, 230.3129119873047, 422.93109130859375, 415.39520263671875]}]}
+2025-10-06 15:34:22,685 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 160.22205352783203, "detection_count": 2, "confidence_threshold": 0.25}
+2025-10-06 15:34:22,818 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 2, "processing_time_ms": 130.79190254211426, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.6302577257156372, "bbox": [245.5208740234375, 179.948486328125, 632.8180541992188, 479.58782958984375]}, {"class_id": 0, "class_name": "person", "confidence": 0.30687379837036133, "bbox": [40.45098876953125, 188.698486328125, 639.1036376953125, 479.698974609375]}]}
+2025-10-06 15:34:22,819 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 130.79190254211426, "detection_count": 2, "confidence_threshold": 0.25}
+2025-10-06 15:34:22,969 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 148.12278747558594, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.9226716756820679, "bbox": [74.27716064453125, 1.099761962890625, 638.4229736328125, 480.0]}]}
+2025-10-06 15:34:22,969 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 148.12278747558594, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:34:23,104 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 133.28170776367188, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.9248827695846558, "bbox": [0.0, 113.21733093261719, 328.203125, 479.29742431640625]}]}
+2025-10-06 15:34:23,105 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 133.28170776367188, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:34:23,225 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 117.2478199005127, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.9372692704200745, "bbox": [19.2960205078125, 0.0, 637.7576293945312, 479.09259033203125]}]}
+2025-10-06 15:34:23,226 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 117.2478199005127, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:34:23,359 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 129.6060085296631, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.9184248447418213, "bbox": [74.398193359375, 0.68585205078125, 610.375732421875, 479.8551025390625]}]}
+2025-10-06 15:34:23,360 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 129.6060085296631, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:34:23,477 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 113.72232437133789, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.7725842595100403, "bbox": [58.27386474609375, 0.0, 638.9384765625, 478.97906494140625]}]}
+2025-10-06 15:34:23,477 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 113.72232437133789, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:34:23,589 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 109.44724082946777, "detections": []}
+2025-10-06 15:34:23,590 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 109.44724082946777, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:34:23,709 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 116.97864532470703, "detections": []}
+2025-10-06 15:34:23,710 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 116.97864532470703, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:34:23,828 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 116.67895317077637, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.8950400352478027, "bbox": [77.470703125, 0.0, 638.3099365234375, 479.624755859375]}]}
+2025-10-06 15:34:23,829 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 116.67895317077637, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:34:23,987 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 155.81917762756348, "detections": [{"class_id": 15, "class_name": "cat", "confidence": 0.25933215022087097, "bbox": [29.87164306640625, 202.15594482421875, 640.0, 479.61358642578125]}]}
+2025-10-06 15:34:23,988 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 155.81917762756348, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:34:24,108 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 117.23136901855469, "detections": []}
+2025-10-06 15:34:24,109 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 117.23136901855469, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:34:24,225 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 2, "processing_time_ms": 114.61257934570312, "detections": [{"class_id": 0, "class_name": "person", "confidence": 0.9350048303604126, "bbox": [77.814208984375, 1.933990478515625, 638.79833984375, 480.0]}, {"class_id": 74, "class_name": "clock", "confidence": 0.3284377455711365, "bbox": [232.95034790039062, 101.53994750976562, 284.2635803222656, 146.50563049316406]}]}
+2025-10-06 15:34:24,226 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 114.61257934570312, "detection_count": 2, "confidence_threshold": 0.25}
+2025-10-06 15:34:39,961 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 15:34:39,969 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 15:34:40,190 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 218.78767013549805}
+2025-10-06 15:34:40,191 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.22s
+2025-10-06 15:34:40,193 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 15:35:23,321 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 15:35:23,329 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 15:35:23,595 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 265.97046852111816}
+2025-10-06 15:35:23,596 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.27s
+2025-10-06 15:35:23,598 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 15:35:52,631 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 403.5654067993164, "detections": []}
+2025-10-06 15:35:52,633 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 403.5654067993164, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:53,089 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 136.62981986999512, "detections": []}
+2025-10-06 15:35:53,090 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 136.62981986999512, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:53,530 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 103.98125648498535, "detections": []}
+2025-10-06 15:35:53,531 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 103.98125648498535, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:53,977 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 126.50680541992188, "detections": []}
+2025-10-06 15:35:53,978 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 126.50680541992188, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:54,424 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 127.05063819885254, "detections": []}
+2025-10-06 15:35:54,425 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 127.05063819885254, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:54,897 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 153.22160720825195, "detections": []}
+2025-10-06 15:35:54,899 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 153.22160720825195, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:55,352 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 127.72583961486816, "detections": []}
+2025-10-06 15:35:55,353 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 127.72583961486816, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:55,800 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 128.79300117492676, "detections": []}
+2025-10-06 15:35:55,802 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 128.79300117492676, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:56,307 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 3, "processing_time_ms": 185.0869655609131, "detections": [{"class_id": 73, "class_name": "book", "confidence": 0.356243371963501, "bbox": [77.99295043945312, 18.3629150390625, 370.5279541015625, 334.5628662109375]}, {"class_id": 72, "class_name": "refrigerator", "confidence": 0.31709757447242737, "bbox": [409.8673095703125, 20.592132568359375, 640.0, 475.7776794433594]}, {"class_id": 72, "class_name": "refrigerator", "confidence": 0.2777048349380493, "bbox": [417.562255859375, 63.02459716796875, 640.0, 476.0548095703125]}]}
+2025-10-06 15:35:56,308 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 185.0869655609131, "detection_count": 3, "confidence_threshold": 0.25}
+2025-10-06 15:35:56,741 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 113.61885070800781, "detections": [{"class_id": 72, "class_name": "refrigerator", "confidence": 0.25032562017440796, "bbox": [416.636962890625, 56.071807861328125, 640.0, 477.1703186035156]}]}
+2025-10-06 15:35:56,741 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 113.61885070800781, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:35:57,169 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 108.1387996673584, "detections": []}
+2025-10-06 15:35:57,170 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 108.1387996673584, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:57,606 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 117.82026290893555, "detections": []}
+2025-10-06 15:35:57,607 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 117.82026290893555, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:58,047 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 119.8732852935791, "detections": [{"class_id": 72, "class_name": "refrigerator", "confidence": 0.33813202381134033, "bbox": [417.7274169921875, 77.7418212890625, 639.8760986328125, 478.29443359375]}]}
+2025-10-06 15:35:58,048 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 119.8732852935791, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:35:58,519 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 149.43552017211914, "detections": []}
+2025-10-06 15:35:58,520 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 149.43552017211914, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:58,947 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 108.01124572753906, "detections": [{"class_id": 72, "class_name": "refrigerator", "confidence": 0.2721111476421356, "bbox": [20.24810791015625, 3.05816650390625, 538.6732788085938, 480.0]}]}
+2025-10-06 15:35:58,948 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 108.01124572753906, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:35:59,377 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 109.4658374786377, "detections": []}
+2025-10-06 15:35:59,378 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 109.4658374786377, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:35:59,825 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 128.38101387023926, "detections": []}
+2025-10-06 15:35:59,825 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 128.38101387023926, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:36:00,393 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 1, "processing_time_ms": 249.0525245666504, "detections": [{"class_id": 72, "class_name": "refrigerator", "confidence": 0.2889677584171295, "bbox": [0.0, 1.110076904296875, 565.7997436523438, 479.76531982421875]}]}
+2025-10-06 15:36:00,393 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 249.0525245666504, "detection_count": 1, "confidence_threshold": 0.25}
+2025-10-06 15:36:00,910 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 190.63186645507812, "detections": []}
+2025-10-06 15:36:00,911 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 190.63186645507812, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:36:01,389 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 157.75275230407715, "detections": []}
+2025-10-06 15:36:01,390 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 157.75275230407715, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:36:01,897 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 176.94973945617676, "detections": []}
+2025-10-06 15:36:01,898 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 176.94973945617676, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:36:02,405 - surveillance - INFO - _log_with_context:86 - Detection Results | Context: {"detection_count": 0, "processing_time_ms": 187.65854835510254, "detections": []}
+2025-10-06 15:36:02,406 - surveillance - INFO - _log_with_context:86 - Performance: detect | Context: {"operation": "detect", "duration_ms": 187.65854835510254, "detection_count": 0, "confidence_threshold": 0.25}
+2025-10-06 15:44:34,829 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 15:44:34,835 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 15:44:35,061 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 223.9062786102295}
+2025-10-06 15:44:35,062 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.22s
+2025-10-06 15:44:35,064 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 15:46:35,290 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 15:46:35,297 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 15:46:35,517 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 219.30313110351562}
+2025-10-06 15:46:35,518 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.22s
+2025-10-06 15:46:35,521 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 21:43:45,642 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 21:43:45,653 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 21:43:46,022 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 367.26927757263184}
+2025-10-06 21:43:46,023 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.37s
+2025-10-06 21:43:46,025 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 21:43:52,355 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 21:43:52,363 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 21:43:52,606 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 241.97888374328613}
+2025-10-06 21:43:52,607 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.24s
+2025-10-06 21:43:52,609 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-06 21:46:09,140 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-06 21:46:09,148 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-06 21:46:09,368 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 219.02036666870117}
+2025-10-06 21:46:09,369 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.22s
+2025-10-06 21:46:09,371 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
+2025-10-07 01:42:11,397 - surveillance - INFO - _log_with_context:86 - 🚀 Starting Smart Surveillance API
+2025-10-07 01:42:11,405 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
+2025-10-07 01:42:11,818 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 411.2379550933838}
+2025-10-07 01:42:11,819 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.41s

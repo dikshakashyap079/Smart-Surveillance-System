@@ -1,0 +1,19 @@
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+ultralytics>=8.2.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+mediapipe==0.10.14
+
+# Dashboard Dependencies
+streamlit>=1.28.0
+pandas>=2.0.0
+plotly>=5.15.0
+
+# System Dependencies
+torch>=2.0.0
+torchvision>=0.15.0
+psutil>=5.9.0
+pillow>=10.0.0
+pyyaml>=6.0
+
