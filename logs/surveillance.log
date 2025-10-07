@@ -150,3 +150,4 @@
 2025-10-07 01:42:11,405 - surveillance - INFO - _log_with_context:86 - 🔧 Using device: cpu
 2025-10-07 01:42:11,818 - surveillance - INFO - _log_with_context:86 - Model Loaded: YOLOv8 | Context: {"model_name": "YOLOv8", "device": "cpu", "load_time_ms": 411.2379550933838}
 2025-10-07 01:42:11,819 - surveillance - INFO - _log_with_context:86 - ✅ Models loaded successfully in 0.41s
+2025-10-07 01:42:11,822 - surveillance - INFO - _log_with_context:86 - 🔍 System monitoring started
