@@ -32,17 +32,45 @@ class Config:
     MAX_SAVED_CLIPS = 12
     PRE_CLIP_SECONDS = 2.0
     POST_CLIP_SECONDS = 2.0
+    # Only these event types are allowed to trigger clip saving (strict mode)
+    SAVE_EVENT_TYPES = [
+        "fighting_action",
+        "aggressive_action",
+        "object_left_behind",
+        "fall_down",
+        "crowd_density",
+        # New gesture/theft events (enabled for saving)
+        "hand_to_pocket_with_item",
+        "put_item_in_bag",
+        "loitering_person",
+        "theft_suspected",
+        # Add custom events here (e.g., "hand_to_pocket_with_item")
+    ]
     
     # Motion Detection Thresholds
     MOTION_THRESHOLD_FIGHT = 22.0
     MOTION_THRESHOLD_AGGRESSIVE = 35.0
     CROWD_DENSITY_THRESHOLD = 4
     FALL_DETECTION_RATIO = 0.7
+    # Additional gesture/theft heuristics (used by custom detectors)
+    LOITER_MOTION_MAX = 8.0  # mean absdiff below this considered low motion
+    LOITER_MIN_FRAMES = 75   # ~5s at 15 fps
+    HAND_TO_POCKET_DIST_RATIO = 0.2  # wrist-hip distance < ratio * bbox_diag
+    HAND_TO_BAG_DIST_RATIO = 0.2     # wrist-bag distance < ratio * bbox_diag
     
     # File Paths
     EVENTS_DIR = "events"
     SAVED_SESSIONS_DIR = "saved_sessions"
     DATABASE_PATH = "events.db"
+    
+    # Zones (rectangles) for shelves/exits, in pixel coords by default
+    # rect: [x1, y1, x2, y2]
+    ZONES = {
+        # example placeholders; adjust via /zones API
+        # "shelf_A": {"type": "shelf", "rect": [100, 150, 380, 420]},
+        # "exit_1": {"type": "exit", "rect": [10, 10, 200, 120]},
+    }
+    ZONES_NORMALIZED = False  # set True if coords are 0..1 relative to frame size
     
     # Dashboard Configuration
     DASHBOARD_TITLE = "Smart Surveillance Dashboard"
@@ -52,6 +80,13 @@ class Config:
     MAX_FRAME_SIZE = 640
     FPS_LIMIT = 30
     BUFFER_SIZE = 6
+    
+    # Tracking (Phase 4)
+    # Tracker type and config are used by Ultralytics .track API
+    TRACKING_ENABLED_DEFAULT = True
+    TRACKER_TYPE = "bytetrack"  # bytetrack|botsort (ultralytics built-ins)
+    TRACKER_CONFIG_PATH = "bytetrack.yaml"  # use package-provided defaults if present
+    TRACK_LOITER_MIN_SECONDS = 5  # per-ID loitering minimum duration (approx, depends on FPS)
     
     # Logging Configuration
     LOG_LEVEL = "INFO"
@@ -100,6 +135,16 @@ class Config:
             "motion_threshold_aggressive": cls.MOTION_THRESHOLD_AGGRESSIVE,
             "crowd_threshold": cls.CROWD_DENSITY_THRESHOLD,
             "fall_ratio": cls.FALL_DETECTION_RATIO
+        }
+    
+    @classmethod
+    def get_tracker_config(cls) -> Dict[str, Any]:
+        """Tracker configuration for Ultralytics tracking."""
+        return {
+            "enabled": cls.TRACKING_ENABLED_DEFAULT,
+            "type": cls.TRACKER_TYPE,
+            "config_path": cls.TRACKER_CONFIG_PATH,
+            "loiter_min_seconds": cls.TRACK_LOITER_MIN_SECONDS,
         }
     
     @classmethod
