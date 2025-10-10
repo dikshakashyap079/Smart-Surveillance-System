@@ -36,7 +36,8 @@ class Config:
     # Only these event types will save clips (tightened to avoid normal activity)
     SAVE_EVENT_TYPES = [
         "theft_suspected",
-        "hand_to_pocket_with_item",
+        # Temporarily disable gesture event until trained to reduce false positives
+        # "hand_to_pocket_with_item",
         "put_item_in_bag",
         "loitering_person",
         "fighting_action",

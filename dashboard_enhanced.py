@@ -502,7 +502,7 @@ if app_mode == "Pro Mode (Enhanced)":
                                         status_placeholder.info(f"No suspicious events detected. Events: {events}")
                                     
                                     # only save clips for suspicious events confirmed by backend
-                                    ALLOWED_SAVE_EVENTS = {"theft_suspected", "hand_to_pocket_with_item", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"}
+                                    ALLOWED_SAVE_EVENTS = {"theft_suspected", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"}
                                     backend_events = [e for e in events if e in ALLOWED_SAVE_EVENTS]
                                     has_suspicious_event = len(backend_events) > 0
                                     
@@ -739,7 +739,7 @@ if app_mode == "Pro Mode (Enhanced)":
                         video_placeholder.image(cv2.cvtColor(disp, cv2.COLOR_BGR2RGB), use_container_width=False, width=display_width)
 
                         # optional save on suspicious events only (not normal detections)
-                        ALLOWED_SAVE_EVENTS = {"theft_suspected", "hand_to_pocket_with_item", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"}
+                        ALLOWED_SAVE_EVENTS = {"theft_suspected", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"}
                         backend_events = [e for e in suspicious_events if e in ALLOWED_SAVE_EVENTS]
                         has_suspicious_event = len(backend_events) > 0
                         

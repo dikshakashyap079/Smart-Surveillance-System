@@ -474,6 +474,7 @@ async def analyze_video(
                         event_flags.append("fall_down")
 
             # ---- Gesture/Theft heuristics ----
+            # keep bag event; temporarily suppress hand_to_pocket to reduce false positives
             if detect_put_item_in_bag(person_boxes, item_boxes) and _can_save_event("put_item_in_bag"):
                 event_flags.append("put_item_in_bag")
             # Loitering rule with per-ID dwell if tracking available
