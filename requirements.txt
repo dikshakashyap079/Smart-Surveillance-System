@@ -56,7 +56,9 @@ requests==2.32.3
 SQLAlchemy==2.0.32
 
 # === OPTIONAL (tracking / future extension) ===
-deep-sort-realtime==1.3.2
+# Using Ultralytics built-in ByteTrack via YAML (no extra pip dependency required)
+# If you want to experiment with Deep SORT instead, uncomment the next line:
+# deep-sort-realtime==1.3.2
 
 # === UTILITIES ===
 tqdm==4.66.5
