@@ -830,6 +830,7 @@ if app_mode == "Pro Mode (Enhanced)":
     elif mode == "🎥 Video Analysis":
         st.subheader("🎥 Video Analysis")
         uploaded_video = st.file_uploader("Upload a video", type=["mp4","avi","mov","mkv"])
+        debug_show_raw = st.checkbox("Show raw backend response (debug)", value=False)
         use_stream = st.checkbox("Use streaming analysis (incremental)", value=False)
         if uploaded_video:
             st.video(uploaded_video)
@@ -839,12 +840,20 @@ if app_mode == "Pro Mode (Enhanced)":
                     st.warning("Streaming analysis not supported by backend. Falling back to batch analysis…")
                     with st.spinner("Sending video for batch analysis..."):
                         try:
-                            r = requests.post(f"{API_URL}/analyze/", files={"file": uploaded_video.getvalue()}, timeout=600)
+                            r = requests.post(
+                                f"{API_URL}/analyze/",
+                                files={"file": uploaded_video.getvalue()},
+                                params={"conf": conf_threshold, "max_det": max_detections},
+                                timeout=600,
+                            )
                         except Exception as e:
                             st.error(f"Send failed: {e}")
                             r = None
                         if r is not None and r.status_code == 200:
                             result = r.json()
+                            if debug_show_raw:
+                                st.markdown("#### Raw response")
+                                st.json(result)
                             events = result.get("events", [])
                             if events:
                                 df = pd.DataFrame(events)
@@ -884,12 +893,20 @@ if app_mode == "Pro Mode (Enhanced)":
                 else:
                     with st.spinner("Sending video for batch analysis..."):
                         try:
-                            r = requests.post(f"{API_URL}/analyze/", files={"file": uploaded_video.getvalue()}, timeout=600)
+                            r = requests.post(
+                                f"{API_URL}/analyze/",
+                                files={"file": uploaded_video.getvalue()},
+                                params={"conf": conf_threshold, "max_det": max_detections},
+                                timeout=600,
+                            )
                         except Exception as e:
                             st.error(f"Send failed: {e}")
                             r = None
                         if r is not None and r.status_code == 200:
                             result = r.json()
+                            if debug_show_raw:
+                                st.markdown("#### Raw response")
+                                st.json(result)
                             events = result.get("events", [])
                             if events:
                                 df = pd.DataFrame(events)
@@ -1149,7 +1166,12 @@ else:
                     st.warning("Streaming analysis not supported by backend. Falling back to batch analysis…")
                     with st.spinner("Sending for batch analysis..."):
                         try:
-                            r = requests.post(f"{API_URL}/analyze/?conf={conf_threshold}", files={"file": file.getvalue()}, timeout=600)
+                            r = requests.post(
+                                f"{API_URL}/analyze/",
+                                files={"file": file.getvalue()},
+                                params={"conf": conf_threshold, "max_det": max_detections},
+                                timeout=600,
+                            )
                         except Exception as e:
                             st.error(f"Send failed: {e}")
                             r = None
@@ -1163,7 +1185,12 @@ else:
                 else:
                     with st.spinner("Sending for batch analysis..."):
                         try:
-                            r = requests.post(f"{API_URL}/analyze/?conf={conf_threshold}", files={"file": file.getvalue()}, timeout=600)
+                            r = requests.post(
+                                f"{API_URL}/analyze/",
+                                files={"file": file.getvalue()},
+                                params={"conf": conf_threshold, "max_det": max_detections},
+                                timeout=600,
+                            )
                         except Exception as e:
                             st.error(f"Send failed: {e}")
                             r = None
