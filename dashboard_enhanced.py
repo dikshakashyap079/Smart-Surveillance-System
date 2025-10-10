@@ -501,20 +501,23 @@ if app_mode == "Pro Mode (Enhanced)":
                                     else:
                                         status_placeholder.info(f"No suspicious events detected. Events: {events}")
                                     
-                                    # only save clips for suspicious events, not normal activity
-                                    suspicious_event_types = ["theft_suspected", "hand_to_pocket_with_item", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"]
-                                    has_suspicious_event = any(event in events for event in suspicious_event_types)
+                                    # only save clips for suspicious events confirmed by backend
+                                    ALLOWED_SAVE_EVENTS = {"theft_suspected", "hand_to_pocket_with_item", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"}
+                                    backend_events = [e for e in events if e in ALLOWED_SAVE_EVENTS]
+                                    has_suspicious_event = len(backend_events) > 0
                                     
                                     # Debug: Show save decision
                                     if save_clips:
                                         if has_suspicious_event:
-                                            status_placeholder.success(f"✅ Will save clip - suspicious event detected: {events}")
+                                            status_placeholder.success(f"✅ Will save clip - suspicious event detected: {backend_events}")
                                         else:
                                             status_placeholder.info(f"ℹ️ No clip saved - no suspicious events (events: {events})")
                                     
                                     if save_clips and has_suspicious_event and st.session_state._save_frames_left == 0:
                                         timestamp = int(time.time())
-                                        fname = f"event_person_object_{timestamp}.mp4"
+                                        # name clip according to first backend event for traceability
+                                        etype = backend_events[0] if backend_events else "event"
+                                        fname = f"{etype}_{timestamp}.mp4"
                                         out_path = os.path.join(LOCAL_CLIP_DIR, fname)
                                         h, w = frame.shape[:2]
                                         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
@@ -736,19 +739,21 @@ if app_mode == "Pro Mode (Enhanced)":
                         video_placeholder.image(cv2.cvtColor(disp, cv2.COLOR_BGR2RGB), use_container_width=False, width=display_width)
 
                         # optional save on suspicious events only (not normal detections)
-                        suspicious_event_types = ["theft_suspected", "hand_to_pocket_with_item", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"]
-                        has_suspicious_event = any(event in suspicious_events for event in suspicious_event_types)
+                        ALLOWED_SAVE_EVENTS = {"theft_suspected", "hand_to_pocket_with_item", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"}
+                        backend_events = [e for e in suspicious_events if e in ALLOWED_SAVE_EVENTS]
+                        has_suspicious_event = len(backend_events) > 0
                         
                         # Debug: Show save decision
                         if save_clips_cctv:
                             if has_suspicious_event:
-                                cctv_status.success(f"✅ Will save clip - suspicious event detected: {suspicious_events}")
+                                cctv_status.success(f"✅ Will save clip - suspicious event detected: {backend_events}")
                             else:
                                 cctv_status.info(f"ℹ️ No clip saved - no suspicious events (events: {suspicious_events})")
                         
                         if save_clips_cctv and has_suspicious_event and st.session_state.cctv_save_left == 0:
                             ts = int(time.time())
-                            fname = f"cctv_event_{ts}.mp4"
+                            etype = backend_events[0] if backend_events else "event"
+                            fname = f"{etype}_{ts}.mp4"
                             out_path = os.path.join(LOCAL_CLIP_DIR, fname)
                             h,w = frame.shape[:2]
                             fourcc = cv2.VideoWriter_fourcc(*"mp4v")
