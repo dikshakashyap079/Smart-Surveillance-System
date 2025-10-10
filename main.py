@@ -118,6 +118,24 @@ event_config = config.get_event_config()
 EVENT_COOLDOWN_SECONDS = event_config["cooldown_seconds"]
 MAX_SAVED_CLIPS = event_config["max_clips"]
 tracker_config = getattr(config, "get_tracker_config", lambda: {"enabled": True, "type": "bytetrack", "config_path": "bytetrack.yaml"})()
+
+def _resolve_tracker_arg(requested: Optional[str]) -> Optional[str]:
+    """Return a valid tracker argument for Ultralytics track API.
+
+    Ultralytics expects a YAML path like 'bytetrack.yaml' or 'botsort.yaml'.
+    Older code sometimes passed just 'bytetrack', which raises an error:
+    "bytetrack acceptable suffix is ('.yaml', '.yml'), not .bytetrack".
+    """
+    if not requested:
+        requested = tracker_config.get("config_path") or "bytetrack.yaml"
+    # If the user provides a type name like 'bytetrack', map to default yaml
+    if requested.lower() in ("bytetrack", "bot-sort", "botsort"):
+        return "botsort.yaml" if "bot" in requested.lower() else "bytetrack.yaml"
+    # If already a yaml path, return as-is
+    if requested.lower().endswith((".yaml", ".yml")):
+        return requested
+    # Fallback to config path
+    return tracker_config.get("config_path") or "bytetrack.yaml"
 ALLOWED_SAVE_EVENTS = set(getattr(config, "SAVE_EVENT_TYPES", [
     "fighting_action","aggressive_action","object_left_behind","fall_down","crowd_density"
 ]))
@@ -397,7 +415,7 @@ async def analyze_video(
             if not ret: break
             buffer.append(frame.copy())
             # Prefer tracking to get stable IDs across frames
-            tracker_to_use = (tracker_type or tracker_config.get("type", "bytetrack")) if track else None
+            tracker_to_use = _resolve_tracker_arg(tracker_type) if track else None
             try:
                 if tracker_to_use:
                     results = model.track(frame, conf=conf, imgsz=imgsz, persist=True, verbose=False, tracker=tracker_to_use)
@@ -745,7 +763,7 @@ def stream_cctv(rtsp_url: str, conf: float = 0.25, detect: bool = True, track: b
                     # When tracking is enabled, try to use Ultralytics tracking to get stable IDs
                     results = None
                     used_tracking = False
-                    tracker_to_use = (tracker_type or tracker_config.get("type", "bytetrack")) if track else None
+                    tracker_to_use = _resolve_tracker_arg(tracker_type) if track else None
                     if track and tracker_to_use:
                         try:
                             results = model.track(
