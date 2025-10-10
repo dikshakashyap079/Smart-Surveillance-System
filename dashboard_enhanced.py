@@ -835,51 +835,52 @@ if app_mode == "Pro Mode (Enhanced)":
             st.video(uploaded_video)
             if st.button("🎬 Analyze Video"):
                 if use_stream:
-                    st.info("Starting streaming analysis...")
-                    progress_bar = st.progress(0.0)
-                    status_box = st.empty()
-                    events_accum = []
-                    try:
-                        r = requests.post(f"{API_URL}/analyze_stream/", files={"file": uploaded_video.getvalue()}, stream=True, timeout=600)
-                    except Exception as e:
-                        st.error(f"Could not start streaming analysis: {e}")
-                        r = None
-
-                    if r is not None and r.status_code == 200:
+                    # Fall back to batch analysis because backend does not expose /analyze_stream
+                    st.warning("Streaming analysis not supported by backend. Falling back to batch analysis…")
+                    with st.spinner("Sending video for batch analysis..."):
                         try:
-                            for line in r.iter_lines(decode_unicode=True):
-                                if not line:
-                                    continue
-                                try:
-                                    obj = json.loads(line)
-                                except Exception:
-                                    continue
-                                if obj.get("status") == "done":
-                                    status_box.success("Analysis finished")
-                                    events_accum.extend(obj.get("events", []))
-                                    break
-                                prog = obj.get("progress", 0.0)
-                                progress_bar.progress(min(max(prog,0.0),1.0))
-                                eves = obj.get("events", [])
-                                if eves:
-                                    for ev in eves:
-                                        events_accum.append(ev)
-                                        etype = ev.get("type","unknown")
-                                        style_key, friendly = EVENT_STYLE.get(etype, ("gesture", etype))
-                                        status_box.markdown(f"<div class='card'>{friendly} — frame {ev.get('frame','')}</div>", unsafe_allow_html=True)
-                            if events_accum:
-                                df = pd.DataFrame(events_accum)
-                                st.success(f"✅ {len(events_accum)} events detected (stream)")
+                            r = requests.post(f"{API_URL}/analyze/", files={"file": uploaded_video.getvalue()}, timeout=600)
+                        except Exception as e:
+                            st.error(f"Send failed: {e}")
+                            r = None
+                        if r is not None and r.status_code == 200:
+                            result = r.json()
+                            events = result.get("events", [])
+                            if events:
+                                df = pd.DataFrame(events)
+                                st.success(f"✅ {len(events)} events detected")
+                                for _, e in df.iterrows():
+                                    etype = e.get("type","")
+                                    frame_no = e.get("frame","")
+                                    clip = e.get("clip","")
+                                    style_key, friendly = EVENT_STYLE.get(etype, ("gesture", etype))
+                                    st.markdown(f"<div class='card'>{friendly} — frame {frame_no}</div>", unsafe_allow_html=True)
+                                    if clip:
+                                        filename = os.path.basename(clip)
+                                        c1, c2 = st.columns([1,1])
+                                        if c1.button(f"Download & Save {filename}"):
+                                            try:
+                                                saved = download_and_save_remote_clip(clip)
+                                                st.success(f"Saved clip to {saved}")
+                                            except Exception as ex:
+                                                st.error(f"Download failed: {ex}")
+                                        if c2.button(f"Open remote {filename}"):
+                                            st.markdown(f"[Open remote clip]({remote_clip_url(filename)})")
+                                st.subheader("📊 Event Summary")
                                 st.write(df["type"].value_counts())
                                 fig = px.scatter(df, x="frame", y="type", color="type", size=[10]*len(df))
                                 st.plotly_chart(fig, use_container_width=True)
+                                if st.button("💾 Save Analysis"):
+                                    timestamp = time.strftime("%Y%m%d_%H%M%S")
+                                    save_path = os.path.join(SAVE_DIR, f"analysis_{timestamp}.json")
+                                    with open(save_path, "w", encoding="utf-8") as f:
+                                        json.dump(result, f, indent=2)
+                                    st.success(f"Saved analysis JSON to {save_path}")
                             else:
-                                st.info("No suspicious activity detected (stream).")
-                        except Exception as e:
-                            st.error(f"Streaming iterate failed: {e}")
-                    else:
-                        if r is not None:
-                            st.error(f"Backend returned status {r.status_code}")
+                                st.info("No suspicious activity detected.")
+                        else:
+                            if r is not None:
+                                st.error(f"Backend returned status {r.status_code}")
                 else:
                     with st.spinner("Sending video for batch analysis..."):
                         try:
@@ -1144,44 +1145,21 @@ else:
             analyze_btn = st.button("Analyze video")
             if analyze_btn:
                 if use_stream:
-                    st.info("Streaming analysis requested, attempting to use backend stream endpoint.")
-                    progress_bar = st.progress(0.0)
-                    status_box = st.empty()
-                    try:
-                        r = requests.post(f"{API_URL}/analyze_stream/?conf={conf_threshold}", files={"file": file.getvalue()}, stream=True, timeout=600)
-                    except Exception as e:
-                        st.error(f"Could not start streaming analysis: {e}")
-                        r = None
-                    if r is not None and r.status_code == 200:
-                        events_accum = []
+                    # Fall back to batch when /analyze_stream is unavailable
+                    st.warning("Streaming analysis not supported by backend. Falling back to batch analysis…")
+                    with st.spinner("Sending for batch analysis..."):
                         try:
-                            for line in r.iter_lines(decode_unicode=True):
-                                if not line:
-                                    continue
-                                try:
-                                    obj = json.loads(line)
-                                except:
-                                    continue
-                                if obj.get("status") == "done":
-                                    status_box.success("Analysis finished")
-                                    events_accum.extend(obj.get("events",[]))
-                                    break
-                                prog = obj.get("progress",0.0)
-                                progress_bar.progress(min(max(prog,0.0),1.0))
-                                eves = obj.get("events",[])
-                                if eves:
-                                    for ev in eves:
-                                        events_accum.append(ev)
-                                        status_box.markdown(f"<div class='card'>{ev.get('type','')} — frame {ev.get('frame','')}</div>", unsafe_allow_html=True)
-                            if events_accum:
-                                st.success(f"Detected {len(events_accum)} events (stream)")
-                            else:
-                                st.info("No events detected.")
+                            r = requests.post(f"{API_URL}/analyze/?conf={conf_threshold}", files={"file": file.getvalue()}, timeout=600)
                         except Exception as e:
-                            st.error(f"Stream iterate failed: {e}")
-                    else:
-                        if r is not None:
-                            st.error(f"Backend returned status {r.status_code}")
+                            st.error(f"Send failed: {e}")
+                            r = None
+                        if r is not None and r.status_code == 200:
+                            result = r.json()
+                            events = result.get("events", [])
+                            st.success(f"Detected {len(events)} events (batch)")
+                        else:
+                            if r is not None:
+                                st.error(f"Backend returned status {r.status_code}")
                 else:
                     with st.spinner("Sending for batch analysis..."):
                         try:
@@ -1230,5 +1208,5 @@ else:
 
 # ---------------- Final note ----------------
 st.markdown("---")
-st.markdown("**Notes:**\n- The app expects a FastAPI backend with endpoints: `/health`, `/status`, `/detect/`, `/analyze/`, `/analyze_stream/` (optional), and `/events/<filename>` to serve saved clips. If your backend differs, send `main.py` or tell me the endpoints and I'll adapt the app.\n- For RTSP: if a stream fails to open, try the same URL in VLC first, verify port forwarding, credentials, and percent-encode special characters in username/password.\n- If you want I can also add an option to push settings to the backend (PATCH/POST to an API) — send your backend route and I'll wire it.")
+st.markdown("**Notes:**\n- The app expects a FastAPI backend with endpoints: `/health`, `/status`, `/detect/`, `/analyze/`, and `/events/files/{filename}` to serve saved clips. If your backend differs, send `main.py` or tell me the endpoints and I'll adapt the app.\n- For RTSP: if a stream fails to open, try the same URL in VLC first, verify port forwarding, credentials, and percent-encode special characters in username/password.\n- If you want I can also add an option to push settings to the backend (PATCH/POST to an API) — send your backend route and I'll wire it.")
 
