@@ -458,22 +458,12 @@ async def analyze_video(
             steady_counter = steady_counter + 1 if avg_motion <= getattr(config, "LOITER_MOTION_MAX", 8.0) else 0
             event_flags = []
 
-            # ====== STRICT EVENT LOGIC: CLIP SAVING ONLY ON REAL EVENTS ======
-            # (NO clip creation for 'normal' activity, only these cases)
-            if any((
-                avg_motion > 22.0 and len(person_boxes) >= 2,  # likely fight
-                len(person_boxes) >= 4,                        # large crowd
-                (len(item_boxes) > 0 and len(person_boxes) == 0), # object left alone
-                avg_motion > 35.0 and len(person_boxes) >= 1    # aggressive single
-            )):
-                if avg_motion > 22.0 and len(person_boxes) >= 2 and _can_save_event("fighting_action"):
+            # ====== STRICT EVENT LOGIC: Clip saving only on high-confidence events ======
+            # Tighten generic triggers to reduce false saves
+            if avg_motion > 28.0 and len(person_boxes) >= 2:
+                if _can_save_event("fighting_action"):
                     event_flags.append("fighting_action")
-                if len(person_boxes) >= 4 and _can_save_event("crowd_density"):
-                    event_flags.append("crowd_density")
-                if len(item_boxes) > 0 and len(person_boxes) == 0 and _can_save_event("object_left_behind"):
-                    event_flags.append("object_left_behind")
-                if avg_motion > 35.0 and len(person_boxes) >= 1 and _can_save_event("aggressive_action"):
-                    event_flags.append("aggressive_action")
+            # Note: crowd_density, object_left_behind, aggressive_action no longer trigger saves
 
             # Fall detection: only if they're horizontal
             for p in person_boxes:

@@ -33,18 +33,15 @@ class Config:
     PRE_CLIP_SECONDS = 2.0
     POST_CLIP_SECONDS = 2.0
     # Only these event types are allowed to trigger clip saving (strict mode)
+    # Only these event types will save clips (tightened to avoid normal activity)
     SAVE_EVENT_TYPES = [
-        "fighting_action",
-        "aggressive_action",
-        "object_left_behind",
-        "fall_down",
-        "crowd_density",
-        # New gesture/theft events (enabled for saving)
+        "theft_suspected",
         "hand_to_pocket_with_item",
         "put_item_in_bag",
         "loitering_person",
-        "theft_suspected",
-        # Add custom events here (e.g., "hand_to_pocket_with_item")
+        "fighting_action",
+        "fall_down",
+        # deliberately excluding: aggressive_action, crowd_density, object_left_behind
     ]
     
     # Motion Detection Thresholds
