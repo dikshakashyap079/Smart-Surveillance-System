@@ -502,7 +502,7 @@ if app_mode == "Pro Mode (Enhanced)":
                                         status_placeholder.info(f"No suspicious events detected. Events: {events}")
                                     
                                     # only save clips for suspicious events, not normal activity
-                                    suspicious_event_types = ["hand_to_pocket_with_item", "put_item_in_bag", "theft_suspected", "fighting_action", "aggressive_action", "loitering_person", "fall_down", "crowd_density", "object_left_behind"]
+                                    suspicious_event_types = ["theft_suspected", "hand_to_pocket_with_item", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"]
                                     has_suspicious_event = any(event in events for event in suspicious_event_types)
                                     
                                     # Debug: Show save decision
@@ -736,7 +736,7 @@ if app_mode == "Pro Mode (Enhanced)":
                         video_placeholder.image(cv2.cvtColor(disp, cv2.COLOR_BGR2RGB), use_container_width=False, width=display_width)
 
                         # optional save on suspicious events only (not normal detections)
-                        suspicious_event_types = ["hand_to_pocket_with_item", "put_item_in_bag", "theft_suspected", "fighting_action", "aggressive_action", "loitering_person", "fall_down", "crowd_density", "object_left_behind"]
+                        suspicious_event_types = ["theft_suspected", "hand_to_pocket_with_item", "put_item_in_bag", "loitering_person", "fighting_action", "fall_down"]
                         has_suspicious_event = any(event in suspicious_events for event in suspicious_event_types)
                         
                         # Debug: Show save decision
